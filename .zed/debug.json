@@ -1,0 +1,31 @@
+// Debug configs for the `netcoredbg` adapter shipped with Zed's C# extension.
+// Open Days/DayNN.cs, set breakpoints (click the gutter), then `debugger: start` (F4) and pick one.
+[
+  {
+    "label": "AoC: debug current day",
+    "adapter": "netcoredbg",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/bin/Debug/net10.0/AoC.dll",
+    "args": ["${ZED_STEM:today}"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "dotnet build"
+  },
+  {
+    "label": "AoC: debug current day (example)",
+    "adapter": "netcoredbg",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/bin/Debug/net10.0/AoC.dll",
+    "args": ["${ZED_STEM:today}", "--example"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "dotnet build"
+  },
+  {
+    "label": "AoC: debug today",
+    "adapter": "netcoredbg",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/bin/Debug/net10.0/AoC.dll",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "dotnet build"
+  }
+]
