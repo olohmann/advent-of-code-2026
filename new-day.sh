@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: ./new-day.sh <day>
-# Creates Days/DayNN.cs, Inputs/dayNN.txt and Inputs/dayNN.example.txt (never overwrites).
+# Creates Days/DayNN.cs, Tests/DayNNTests.cs and Inputs/dayNN.txt (never overwrites).
 # If AOC_SESSION is set (env or .env), the real puzzle input is downloaded.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -16,7 +16,7 @@ DAY_NUM=$((10#$1))
 DAY=$(printf "%02d" "$DAY_NUM")
 SOLVER="Days/Day$DAY.cs"
 INPUT="Inputs/day$DAY.txt"
-EXAMPLE="Inputs/day$DAY.example.txt"
+TESTS="Tests/Day${DAY}Tests.cs"
 
 if [[ -f .env ]]; then
     set -a
@@ -25,7 +25,7 @@ if [[ -f .env ]]; then
     set +a
 fi
 
-mkdir -p Days Inputs
+mkdir -p Days Tests Inputs
 
 if [[ -e "$SOLVER" ]]; then
     echo "Skipped $SOLVER (already exists)"
@@ -55,7 +55,28 @@ SOLVER
     echo "Created $SOLVER"
 fi
 
-[[ -e "$EXAMPLE" ]] || { touch "$EXAMPLE"; echo "Created $EXAMPLE (paste the example input here)"; }
+if [[ -e "$TESTS" ]]; then
+    echo "Skipped $TESTS (already exists)"
+else
+    cat > "$TESTS" << TESTS
+public class Day${DAY}Tests
+{
+    // Paste the puzzle's example here. If part 2 uses a different one, add an Example2.
+    const string Example = """
+
+        """;
+
+    readonly Day$DAY _day = new();
+
+    [Fact] public void Part1_Example() => Puzzle.Check(expected: null, _day.Part1(Example));
+    [Fact] public void Part1_Input() => Puzzle.Check(expected: null, _day.Part1(Puzzle.Input($DAY_NUM)));
+
+    [Fact] public void Part2_Example() => Puzzle.Check(expected: null, _day.Part2(Example));
+    [Fact] public void Part2_Input() => Puzzle.Check(expected: null, _day.Part2(Puzzle.Input($DAY_NUM)));
+}
+TESTS
+    echo "Created $TESTS (paste the example and its expected answer)"
+fi
 
 if [[ -s "$INPUT" ]]; then
     echo "Skipped $INPUT (already has content)"
@@ -76,4 +97,4 @@ else
     echo "$STATE empty $INPUT (set AOC_SESSION in .env to download automatically)"
 fi
 
-echo "Run with: dotnet run -- $DAY_NUM   (or: dotnet run -- $DAY_NUM --example)"
+echo "Iterate with: dotnet watch test --project Tests --filter-class Day${DAY}Tests"

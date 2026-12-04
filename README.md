@@ -17,55 +17,37 @@
 - 🎄 Day 11 ☆☆
 - 🎄 Day 12 ☆☆
 
-## Usage
+## Daily loop
+
+1. `./new-day.sh 5` creates `Days/Day05.cs`, `Tests/Day05Tests.cs` and `Inputs/day05.txt`.
+2. Paste the puzzle's example and its expected answer into `Tests/Day05Tests.cs`.
+3. Start `dotnet watch test --project Tests --filter-class 'Day05*'` (or the VS Code task
+   *watch tests (current day)*). Every save reruns the tests.
+4. When `Part1_Example` is green, `Part1_Input` shows the real answer in its skip message.
+   Submit it, then paste it as `expected` to lock it in.
+5. Repeat for part 2. If part 2 uses a different example, add an `Example2` constant.
+
+Each day has four tests: `Part1_Example`, `Part1_Input`, `Part2_Example` and `Part2_Input`.
+A test with `expected: null` is skipped and reports the computed answer instead of failing.
+Input tests are skipped when `Inputs/dayNN.txt` is missing.
+
+## Commands
 
 ```sh
-./new-day.sh 2              # creates Days/Day02.cs, Inputs/day02.txt and Inputs/day02.example.txt
-dotnet run -- 2             # also accepts 02 or Day02; without a day it runs today's puzzle (December only)
-dotnet run -- 2 --example   # uses Inputs/day02.example.txt (short: -e)
-dotnet build AoC.csproj     # the project must be named because the folder also has the .slnx
+./new-day.sh 2                    # never overwrites existing files
+dotnet test --project Tests       # all days
+dotnet run -- 2                   # real input; also accepts 02 or Day02, without a day it runs today
+dotnet build AoC.csproj           # the project must be named because the folder also has the .slnx
 ```
 
-`new-day.sh` never overwrites existing files. To download the puzzle input automatically, copy
-`.env.example` to `.env` and set `AOC_SESSION` to the `session` cookie from adventofcode.com.
-Inputs are gitignored, as the AoC author requests.
+To download the puzzle input automatically, copy `.env.example` to `.env` and set `AOC_SESSION`
+to the `session` cookie from adventofcode.com. Inputs are gitignored, as the AoC author requests.
 
-## Editors
+## VS Code
 
-All editors run and debug the day of the file that is open (`Days/Day05.cs` → day 5).
-Any other file falls back to today.
+Requires the C# Dev Kit extension for the Testing view.
 
-Run `./setup-tools.sh` once. It installs `roslyn-language-server` (from the local tool manifest
-`dotnet-tools.json`) and `netcoredbg` into `.tools/`. Nothing is installed globally.
-
-### Zed
-
-Requires the C# extension. `.zed/settings.json` makes Zed use the Roslyn from `dotnet-tools.json`.
-Otherwise the extension downloads Roslyn from `api.nuget.org` on every start, which fails behind
-a NuGet proxy.
-
-- **Run:** `cmd-shift-r` (`task: spawn`) → *AoC: run current day*, *… (example)*, *AoC: run today* or *dotnet build*. `cmd-alt-r` reruns the last one. The ▶ gutter button on `Program.cs` runs today.
-- **Debug:** set breakpoints in the gutter, then `F4` (`debugger: start`) → *AoC: debug current day*, *… (example)* or *AoC: debug today*. It builds first and uses the extension's netcoredbg. `F5` restarts the session.
-
-### VS Code
-
-Requires the C# extension.
-
-- **Run:** tasks *run current day* and *run current day (example)*.
-- **Debug:** F5 with *AoC: debug current day* or *… (example)*.
-
-### Neovim (0.12+)
-
-`.nvim.lua` is loaded when `vim.o.exrc = true`. Confirm it once with `:trust`.
-
-- **LSP:** Roslyn, with built-in completion.
-- **Debugging:** nvim-dap and nvim-dap-ui, installed via `vim.pack` on first start, with the repo-local netcoredbg.
-
-| Keys | Action |
-| --- | --- |
-| `<leader>ar` / `<leader>ae` | run current day / with example input |
-| `<leader>at` / `<leader>an` | run today / create a new day |
-| `F5` or `<leader>dc` | start or continue debugging |
-| `F9` or `<leader>db` | toggle breakpoint |
-| `F10` / `F11` / `F12` | step over / into / out |
-| `<leader>du` | toggle the debug UI |
+- **Run or debug a single part:** use the ▶ / debug buttons next to each test in `Tests/DayNNTests.cs`,
+  or the Testing view (beaker icon). Breakpoints in `Days/DayNN.cs` work.
+- **Watch:** task *watch tests (current day)* (`Tasks: Run Test Task`) reruns the open day's tests on save.
+- **Real input:** task *run current day*, or F5 with *AoC: debug current day*.

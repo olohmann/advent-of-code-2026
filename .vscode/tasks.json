@@ -2,19 +2,21 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "run current day",
+            // Reruns the open day's tests on every save (Days/Day05.cs or Tests/Day05Tests.cs -> Day05Tests).
+            "label": "watch tests (current day)",
             "type": "process",
             "command": "dotnet",
-            "args": ["run", "--", "${fileBasenameNoExtension}"],
+            "args": ["watch", "test", "--project", "Tests", "--filter-class", "${fileBasenameNoExtension}*"],
             "options": { "cwd": "${workspaceFolder}" },
-            "problemMatcher": ["$msCompile"],
+            "isBackground": true,
+            "problemMatcher": [],
             "group": { "kind": "test", "isDefault": true }
         },
         {
-            "label": "run current day (example)",
+            "label": "run current day",
             "type": "process",
             "command": "dotnet",
-            "args": ["run", "--", "${fileBasenameNoExtension}", "--example"],
+            "args": ["run", "--project", "AoC.csproj", "--", "${fileBasenameNoExtension}"],
             "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": ["$msCompile"],
             "group": "test"

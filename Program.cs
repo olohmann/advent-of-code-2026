@@ -1,8 +1,7 @@
 using System.Diagnostics;
 
-var useExample = args.Any(a => a is "--example" or "-e");
 // Arguments without digits (e.g. "Program" when an editor passes the current file) mean "today".
-var dayArg = args.FirstOrDefault(a => !a.StartsWith('-') && a.Any(char.IsDigit));
+var dayArg = args.FirstOrDefault(a => a.Any(char.IsDigit));
 
 int day;
 if (dayArg is not null)
@@ -20,11 +19,11 @@ else if (DateTime.Now.Month == 12 && DateTime.Now.Day <= 25)
 }
 else
 {
-    Console.Error.WriteLine("Usage: dotnet run -- <day> [--example]");
+    Console.Error.WriteLine("Usage: dotnet run -- <day>");
     return 1;
 }
 
-var inputPath = useExample ? $"Inputs/day{day:D2}.example.txt" : $"Inputs/day{day:D2}.txt";
+var inputPath = $"Inputs/day{day:D2}.txt";
 if (!File.Exists(inputPath))
 {
     Console.Error.WriteLine($"Input file '{inputPath}' not found. Create it with: ./new-day.sh {day}");
@@ -52,7 +51,7 @@ sw.Restart();
 var part2 = solver.Part2(input);
 var time2 = sw.Elapsed.TotalMilliseconds;
 
-Console.WriteLine($"Day {day}{(useExample ? " (example)" : "")}");
+Console.WriteLine($"Day {day}");
 Console.WriteLine($"Part 1: {part1} ({time1:F2}ms)");
 Console.WriteLine($"Part 2: {part2} ({time2:F2}ms)");
 return 0;

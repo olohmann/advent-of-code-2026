@@ -58,6 +58,3 @@ CodeCoverage/
 TestResult.xml
 nunit-*.xml
 
-# Local editor tooling (see setup-tools.sh)
-.tools/
-.netcoredbg_hist

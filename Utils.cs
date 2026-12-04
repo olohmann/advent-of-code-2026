@@ -47,6 +47,14 @@ public static class Utils
 
     public static bool InBounds<T>(this T[][] grid, int x, int y) =>
         y >= 0 && y < grid.Length && x >= 0 && x < grid[y].Length;
+
+    // Every cell row by row, left to right: foreach (var (x, y, c) in grid.Cells()) ...
+    public static IEnumerable<(int x, int y, T value)> Cells<T>(this T[][] grid)
+    {
+        for (int y = 0; y < grid.Length; y++)
+            for (int x = 0; x < grid[y].Length; x++)
+                yield return (x, y, grid[y][x]);
+    }
     
     // Manhattan distance
     public static int ManhattanDistance((int x, int y) a, (int x, int y) b) =>
@@ -101,5 +109,15 @@ public static class Utils
         }
         
         return result;
+    }
+
+    public static void Move<T>(this T[] arr, int from, int to)
+    {
+        var item = arr[from];
+        if (from < to)
+            Array.Copy(arr, from + 1, arr, from, to - from); // shift left
+        else
+            Array.Copy(arr, to, arr, to + 1, from - to);     // shift right
+        arr[to] = item;
     }
 }
